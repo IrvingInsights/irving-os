@@ -441,6 +441,170 @@
   @media (max-width: 900px) {
     .sidebar { display: none; }
   }
+
+  /* ── PRODUCTIVITY PLUGIN ── */
+  .prod-toggle {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 5px 12px;
+    font-size: 12px; color: var(--muted); cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+  }
+  .prod-toggle:hover { border-color: var(--cyan-dim); color: var(--white); }
+  .prod-toggle.active { border-color: var(--cyan-dim); color: var(--cyan); }
+  .task-badge {
+    background: var(--orange); color: var(--bg);
+    border-radius: 10px; padding: 1px 6px;
+    font-size: 10px; font-weight: 700; display: none;
+  }
+  .task-badge.show { display: inline; }
+
+  .prod-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45); z-index: 150;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+  .prod-overlay.show { opacity: 1; pointer-events: auto; }
+
+  .prod-panel {
+    position: fixed; top: 0; right: -380px; width: 380px; height: 100vh;
+    background: var(--bg-card); border-left: 1px solid var(--border);
+    z-index: 151; display: flex; flex-direction: column;
+    transition: right 0.3s cubic-bezier(0.4,0,0.2,1); overflow: hidden;
+  }
+  .prod-panel.open { right: 0; }
+
+  .prod-panel-hdr {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+  }
+  .prod-panel-title { font-size: 14px; font-weight: 700; color: var(--white); letter-spacing: 0.5px; }
+  .prod-close {
+    background: none; border: 1px solid var(--border); border-radius: 6px;
+    width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--muted); font-size: 13px; transition: all 0.15s;
+  }
+  .prod-close:hover { border-color: var(--danger); color: var(--danger); }
+
+  .prod-stats {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); flex-shrink: 0;
+  }
+  .stat-item { background: var(--bg-card); padding: 12px 8px; text-align: center; }
+  .stat-num { display: block; font-size: 20px; font-weight: 800; color: var(--cyan); }
+  .stat-lbl { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+
+  .prod-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+  .prod-body::-webkit-scrollbar { width: 3px; }
+  .prod-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  .prod-section { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+  .prod-section:last-child { border-bottom: none; }
+  .prod-section-lbl {
+    font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 10px;
+  }
+
+  .add-task-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .add-task-input {
+    background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; color: var(--white); font-size: 13px; font-family: inherit;
+    width: 100%; outline: none; transition: border-color 0.2s;
+  }
+  .add-task-input:focus { border-color: rgba(0,229,207,0.4); }
+  .add-task-input::placeholder { color: var(--muted); }
+  .add-task-row { display: flex; gap: 6px; align-items: center; }
+  .add-task-sel {
+    flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 8px; color: var(--white); font-size: 11px; font-family: inherit; outline: none; cursor: pointer;
+  }
+  .add-task-sel option { background: var(--bg-card); }
+  .add-task-btn {
+    background: var(--cyan); border: none; border-radius: 6px; padding: 5px 14px;
+    color: var(--bg); font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: box-shadow 0.15s; white-space: nowrap;
+  }
+  .add-task-btn:hover { box-shadow: 0 0 12px rgba(0,229,207,0.35); }
+
+  .filter-tabs { display: flex; gap: 4px; margin-bottom: 10px; }
+  .filter-tab {
+    flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 0; font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+    color: var(--muted); cursor: pointer; transition: all 0.15s; text-align: center;
+  }
+  .filter-tab.active { border-color: var(--cyan-dim); color: var(--cyan); background: rgba(0,229,207,0.06); }
+
+  .task-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid rgba(26,46,42,0.5);
+    animation: fadeIn 0.2s ease-out;
+  }
+  .task-item:last-child { border-bottom: none; }
+  .task-check {
+    width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid var(--border);
+    background: var(--bg-input); cursor: pointer; flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center; font-size: 10px;
+    transition: all 0.15s;
+  }
+  .task-check:hover { border-color: var(--cyan); }
+  .task-check.done { background: rgba(0,229,207,0.15); border-color: var(--cyan); color: var(--cyan); }
+  .task-content { flex: 1; min-width: 0; }
+  .task-title { font-size: 13px; color: var(--white); line-height: 1.4; word-break: break-word; }
+  .task-title.done { text-decoration: line-through; color: var(--muted); }
+  .task-tags { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+  .task-tag {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.5px;
+    padding: 1px 6px; border-radius: 8px; text-transform: uppercase;
+  }
+  .task-tag.p-high   { background: rgba(255,79,79,0.15);   color: var(--danger); border: 1px solid rgba(255,79,79,0.25); }
+  .task-tag.p-medium { background: rgba(245,148,10,0.12);  color: var(--orange); border: 1px solid rgba(245,148,10,0.25); }
+  .task-tag.p-low    { background: rgba(93,232,74,0.08);   color: var(--green);  border: 1px solid rgba(93,232,74,0.2); }
+  .task-tag.p-proj   { background: rgba(155,110,255,0.1);  color: var(--purple); border: 1px solid rgba(155,110,255,0.2); }
+  .task-del {
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: 12px; opacity: 0; flex-shrink: 0; padding: 2px;
+    border-radius: 4px; transition: all 0.15s;
+  }
+  .task-item:hover .task-del { opacity: 1; }
+  .task-del:hover { color: var(--danger); background: rgba(255,79,79,0.1); }
+
+  .empty-state { text-align: center; color: var(--muted); font-size: 12px; padding: 16px 0; }
+
+  .project-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 0; border-bottom: 1px solid rgba(26,46,42,0.5);
+  }
+  .project-item:last-child { border-bottom: none; }
+  .project-name { font-size: 12px; color: var(--white); flex: 1; }
+  .project-count { font-size: 10px; color: var(--muted); margin-right: 8px; }
+  .project-del {
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: 11px; opacity: 0; transition: opacity 0.15s; padding: 2px 4px; border-radius: 4px;
+  }
+  .project-item:hover .project-del { opacity: 1; }
+  .project-del:hover { color: var(--danger); }
+
+  .add-proj-row { display: flex; gap: 6px; margin-top: 8px; }
+  .add-proj-input {
+    flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 10px; color: var(--white); font-size: 12px; font-family: inherit;
+    outline: none; transition: border-color 0.2s;
+  }
+  .add-proj-input:focus { border-color: rgba(0,229,207,0.4); }
+  .add-proj-input::placeholder { color: var(--muted); }
+  .add-proj-btn {
+    background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px;
+    width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+    color: var(--cyan); font-size: 20px; cursor: pointer; transition: all 0.15s; flex-shrink: 0;
+  }
+  .add-proj-btn:hover { border-color: var(--cyan-dim); background: rgba(0,229,207,0.05); }
+
+  .ai-act-btn {
+    width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; text-align: left; cursor: pointer; font-size: 11px; color: var(--muted);
+    transition: all 0.15s; display: flex; align-items: center; gap: 7px; margin-bottom: 6px;
+  }
+  .ai-act-btn:last-child { margin-bottom: 0; }
+  .ai-act-btn:hover { border-color: var(--orange-dim); color: var(--white); background: rgba(245,148,10,0.04); }
 </style>
 </head>
 <body>
@@ -486,6 +650,11 @@
   </div>
 
   <div class="header-spacer"></div>
+
+  <button class="prod-toggle" id="prodToggle" onclick="toggleProductivity()" title="Open task &amp; project manager">
+    📋 Tasks
+    <span class="task-badge" id="taskBadge"></span>
+  </button>
 
   <div class="status-pill" id="statusPill" onclick="checkHealth()" title="Click to refresh status">
     <div class="status-dot" id="statusDot"></div>
@@ -641,6 +810,69 @@
 
 <!-- Toast -->
 <div class="toast" id="toast"></div>
+
+<!-- Productivity Plugin -->
+<div class="prod-overlay" id="prodOverlay" onclick="toggleProductivity()"></div>
+<div class="prod-panel" id="prodPanel">
+  <div class="prod-panel-hdr">
+    <span class="prod-panel-title">📋 Productivity</span>
+    <button class="prod-close" onclick="toggleProductivity()">✕</button>
+  </div>
+
+  <div class="prod-stats">
+    <div class="stat-item"><span class="stat-num" id="statActive">0</span><span class="stat-lbl">Active</span></div>
+    <div class="stat-item"><span class="stat-num" id="statToday">0</span><span class="stat-lbl">Added Today</span></div>
+    <div class="stat-item"><span class="stat-num" id="statDone">0</span><span class="stat-lbl">Done</span></div>
+  </div>
+
+  <div class="prod-body">
+    <!-- Add Task -->
+    <div class="prod-section">
+      <div class="prod-section-lbl">New Task</div>
+      <div class="add-task-wrap">
+        <input class="add-task-input" id="newTaskTitle" placeholder="Task title…" onkeydown="if(event.key==='Enter')addProdTask()">
+        <div class="add-task-row">
+          <select class="add-task-sel" id="newTaskProject"><option value="">No project</option></select>
+          <select class="add-task-sel" id="newTaskPriority" style="max-width:92px">
+            <option value="medium">Medium</option>
+            <option value="high">⚠ High</option>
+            <option value="low">Low</option>
+          </select>
+          <button class="add-task-btn" onclick="addProdTask()">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task List -->
+    <div class="prod-section">
+      <div class="filter-tabs">
+        <button class="filter-tab active" id="ftActive" onclick="setTaskFilter('active')">Active</button>
+        <button class="filter-tab" id="ftToday"  onclick="setTaskFilter('today')">Today</button>
+        <button class="filter-tab" id="ftDone"   onclick="setTaskFilter('done')">Done</button>
+        <button class="filter-tab" id="ftAll"    onclick="setTaskFilter('all')">All</button>
+      </div>
+      <div id="taskList"></div>
+    </div>
+
+    <!-- Projects -->
+    <div class="prod-section">
+      <div class="prod-section-lbl">Projects</div>
+      <div id="projectList"></div>
+      <div class="add-proj-row">
+        <input class="add-proj-input" id="newProjName" placeholder="New project…" onkeydown="if(event.key==='Enter')addProdProject()">
+        <button class="add-proj-btn" onclick="addProdProject()" title="Add project">+</button>
+      </div>
+    </div>
+
+    <!-- AI Actions -->
+    <div class="prod-section">
+      <div class="prod-section-lbl">AI Actions</div>
+      <button class="ai-act-btn" onclick="prodAskAI('focus')"><span>🎯</span>What should I focus on today?</button>
+      <button class="ai-act-btn" onclick="prodAskAI('blockers')"><span>🔥</span>Flag blockers &amp; risks</button>
+      <button class="ai-act-btn" onclick="prodAskAI('plan')"><span>📅</span>Build a weekly task plan</button>
+    </div>
+  </div>
+</div>
 
 <script>
 // ── CONFIG ──────────────────────────────────────────────
@@ -1026,6 +1258,165 @@ function showToast(msg) {
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 }
+
+// ── PRODUCTIVITY PLUGIN ─────────────────────────────────
+const PROD_STORE = 'irving_os_prod_v1';
+let prodTasks    = [];
+let prodProjects = [];
+let taskFilter   = 'active';
+
+function prodLoad() {
+  try {
+    const raw = localStorage.getItem(PROD_STORE);
+    if (raw) { const d = JSON.parse(raw); prodTasks = d.tasks || []; prodProjects = d.projects || []; }
+  } catch(e) {}
+}
+function prodSave() {
+  localStorage.setItem(PROD_STORE, JSON.stringify({ tasks: prodTasks, projects: prodProjects }));
+}
+
+function toggleProductivity() {
+  const panel   = document.getElementById('prodPanel');
+  const overlay = document.getElementById('prodOverlay');
+  const toggle  = document.getElementById('prodToggle');
+  const open    = panel.classList.toggle('open');
+  overlay.classList.toggle('show', open);
+  toggle.classList.toggle('active', open);
+  if (open) renderProd();
+}
+
+function setTaskFilter(f) {
+  taskFilter = f;
+  ['Active','Today','Done','All'].forEach(n =>
+    document.getElementById('ft'+n).classList.toggle('active', f === n.toLowerCase())
+  );
+  renderTaskList();
+}
+
+function addProdTask() {
+  const title = document.getElementById('newTaskTitle').value.trim();
+  if (!title) return;
+  prodTasks.unshift({
+    id: Date.now(), title,
+    project:  document.getElementById('newTaskProject').value,
+    priority: document.getElementById('newTaskPriority').value,
+    done: false, created: new Date().toISOString(),
+  });
+  document.getElementById('newTaskTitle').value = '';
+  prodSave(); renderProd();
+}
+
+function toggleProdTask(id) {
+  const t = prodTasks.find(t => t.id === id);
+  if (t) { t.done = !t.done; prodSave(); renderProd(); }
+}
+
+function deleteProdTask(id) {
+  prodTasks = prodTasks.filter(t => t.id !== id);
+  prodSave(); renderProd();
+}
+
+function addProdProject() {
+  const name = document.getElementById('newProjName').value.trim();
+  if (!name || prodProjects.find(p => p.name === name)) return;
+  prodProjects.push({ id: Date.now(), name });
+  document.getElementById('newProjName').value = '';
+  prodSave(); renderProd();
+}
+
+function deleteProdProject(id) {
+  prodProjects = prodProjects.filter(p => p.id !== id);
+  prodTasks    = prodTasks.map(t => t.project === String(id) ? { ...t, project: '' } : t);
+  prodSave(); renderProd();
+}
+
+function escH(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderProd() {
+  renderProdStats(); renderTaskList(); renderProjectList(); syncProjectSelect(); updateTaskBadge();
+}
+
+function renderProdStats() {
+  const today  = new Date().toDateString();
+  document.getElementById('statActive').textContent = prodTasks.filter(t => !t.done).length;
+  document.getElementById('statToday').textContent  = prodTasks.filter(t => new Date(t.created).toDateString() === today).length;
+  document.getElementById('statDone').textContent   = prodTasks.filter(t => t.done).length;
+}
+
+function filteredTasks() {
+  const today = new Date().toDateString();
+  if (taskFilter === 'active') return prodTasks.filter(t => !t.done);
+  if (taskFilter === 'done')   return prodTasks.filter(t => t.done);
+  if (taskFilter === 'today')  return prodTasks.filter(t => new Date(t.created).toDateString() === today);
+  return prodTasks;
+}
+
+function renderTaskList() {
+  const list  = document.getElementById('taskList');
+  const tasks = filteredTasks();
+  if (!tasks.length) { list.innerHTML = '<div class="empty-state">No tasks here</div>'; return; }
+  list.innerHTML = tasks.map(t => {
+    const proj = prodProjects.find(p => p.id === Number(t.project));
+    return `<div class="task-item">
+      <div class="task-check ${t.done ? 'done' : ''}" onclick="toggleProdTask(${t.id})">${t.done ? '✓' : ''}</div>
+      <div class="task-content">
+        <div class="task-title ${t.done ? 'done' : ''}">${escH(t.title)}</div>
+        <div class="task-tags">
+          <span class="task-tag p-${escH(t.priority)}">${escH(t.priority)}</span>
+          ${proj ? `<span class="task-tag p-proj">${escH(proj.name)}</span>` : ''}
+        </div>
+      </div>
+      <button class="task-del" onclick="deleteProdTask(${t.id})" title="Delete">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function renderProjectList() {
+  const list = document.getElementById('projectList');
+  if (!prodProjects.length) { list.innerHTML = '<div class="empty-state" style="padding:6px 0">No projects yet</div>'; return; }
+  list.innerHTML = prodProjects.map(p => {
+    const n = prodTasks.filter(t => t.project === String(p.id) && !t.done).length;
+    return `<div class="project-item">
+      <span class="project-name">${escH(p.name)}</span>
+      <span class="project-count">${n} active</span>
+      <button class="project-del" onclick="deleteProdProject(${p.id})" title="Delete project">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function syncProjectSelect() {
+  const sel = document.getElementById('newTaskProject');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">No project</option>' +
+    prodProjects.map(p => `<option value="${p.id}"${String(p.id) === cur ? ' selected' : ''}>${escH(p.name)}</option>`).join('');
+}
+
+function updateTaskBadge() {
+  const n = prodTasks.filter(t => !t.done).length;
+  const b = document.getElementById('taskBadge');
+  b.textContent = n;
+  b.classList.toggle('show', n > 0);
+}
+
+function prodAskAI(type) {
+  const active = prodTasks.filter(t => !t.done).map(t => {
+    const proj = prodProjects.find(p => p.id === Number(t.project));
+    return `- [${t.priority.toUpperCase()}] ${t.title}${proj ? ` (${proj.name})` : ''}`;
+  }).join('\n') || '(no active tasks)';
+  const prompts = {
+    focus:    `My current active tasks:\n${active}\n\nGiven these tasks, what should I focus on today for maximum impact? Be concise and direct.`,
+    blockers: `My current active tasks:\n${active}\n\nReview these tasks. Identify any that look like blockers, are at risk, or need immediate attention. Suggest specific next actions.`,
+    plan:     `My current active tasks:\n${active}\n\nCreate a realistic weekly plan to work through these tasks. Group by project, prioritize by impact, and suggest a day-by-day schedule.`,
+  };
+  toggleProductivity();
+  sendQuick(prompts[type] || prompts.focus);
+}
+
+// ── INIT ─────────────────────────────────────────────────
+prodLoad();
+updateTaskBadge();
 
 // focus textarea on load
 document.addEventListener('DOMContentLoaded', () => {
