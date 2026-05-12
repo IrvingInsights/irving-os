@@ -440,6 +440,21 @@
   /* Responsive */
   @media (max-width: 900px) {
     .sidebar { display: none; }
+    header { padding: 10px 14px; gap: 10px; }
+    .header-title .name { font-size: 16px; }
+    .header-title .brand { display: none; }
+    .logo-svg { width: 30px; height: 30px; }
+    .status-pill { display: none; }
+    .messages { padding: 16px 14px; }
+    .input-bar { padding: 10px 14px 14px; }
+  }
+  @media (max-width: 900px) {
+    .prod-panel { width: 100vw; right: -100vw; }
+    .prod-panel.open { right: 0; }
+    .prod-toggle-label { display: none; }
+    .prod-toggle { padding: 6px 10px; font-size: 16px; }
+    .task-badge { font-size: 11px; }
+    .add-task-input, .add-task-sel, .add-proj-input { font-size: 16px; } /* prevent iOS zoom */
   }
 
   /* ── PRODUCTIVITY PLUGIN ── */
@@ -652,7 +667,7 @@
   <div class="header-spacer"></div>
 
   <button class="prod-toggle" id="prodToggle" onclick="toggleProductivity()" title="Open task &amp; project manager">
-    📋 Tasks
+    📋 <span class="prod-toggle-label">Tasks</span>
     <span class="task-badge" id="taskBadge"></span>
   </button>
 
